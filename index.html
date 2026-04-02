@@ -649,36 +649,55 @@ select.finp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .wcard:hover .wcard-svg{transform:scale(1.07) translateY(-4px)}
 
 /* ===== MOBILE RESPONSIVE ===== */
-/* Touch devices: hide custom cursor */
 @media(hover:none),(pointer:coarse){
   body{cursor:auto !important}
   .cd,.cr{display:none !important}
 }
-/* Service panel: no fixed height on mobile */
+
+/* TABLET ≤900px */
 @media(max-width:900px){
+  .stats-card{grid-template-columns:repeat(3,1fr) !important}
+  .sc::after{display:none !important}
+  #projects{padding:5rem 1.5rem !important}
+  .proj-cards-grid{grid-template-columns:1fr !important}
+  .map-layout{grid-template-columns:1fr !important}
   .svc-panel{height:auto !important;max-height:none !important;position:static !important;overflow-y:visible !important}
   .svc-list{max-height:none !important}
-  .about-photos{height:auto}
   .aph.tall{grid-row:span 1}
   .hscroll{display:none}
   .geo-wrap{grid-template-columns:1fr !important}
-  .news-hd,.proj-hd{flex-direction:column;align-items:flex-start;gap:1rem}
+  .news-hd{flex-direction:column;align-items:flex-start;gap:1rem}
 }
-/* Very small screens (phones) */
+
+/* MOBILE ≤600px */
+@media(max-width:600px){
+  .stats-card{grid-template-columns:repeat(2,1fr) !important}
+  .map-outer{display:none !important}
+  #projects{padding:4rem 1.25rem !important}
+  .fbot{flex-direction:column;align-items:flex-start;gap:.5rem}
+  .ft{grid-template-columns:1fr !important}
+  footer{padding:3rem 1.25rem 1.5rem}
+  .proj-hd > div:last-child{display:none}
+}
+
+/* SMALL PHONES ≤480px */
 @media(max-width:480px){
   .stats-card{grid-template-columns:repeat(2,1fr) !important}
+  .sc{padding:1.5rem .75rem !important}
+  .snum{font-size:1.35rem !important}
+  .slbl{font-size:9px !important}
   .afeats,.about-feats{grid-template-columns:1fr !important}
+  .aimg-g{grid-template-columns:1fr}
   .htitle{font-size:2rem !important}
-  .hdesc{font-size:15px}
   .hbtns{flex-direction:column}
   .hbp,.hbo{width:100%;justify-content:center;text-align:center}
   .frow{grid-template-columns:1fr !important}
-  .fbot{flex-direction:column;align-items:flex-start;gap:.5rem}
-  .ft{grid-template-columns:1fr !important}
-  .aimg-g{grid-template-columns:1fr}
-  .aimg.tall{grid-row:span 1}
-  #about,#why,#services,#projects,#news,#partners,#products,#contact,#stats{padding:4rem 1rem !important}
+  #about,#why,#services,#news,#partners,#products,#contact{padding:4rem 1rem !important}
+  #stats{padding:3rem 1rem !important}
   footer{padding:3rem 1rem 1.5rem}
+  .why-cards{gap:1rem}
+  .wcard-visual{height:160px}
+  .proj-cards-grid{gap:.75rem !important}
 }
 </style>
 </head>
@@ -1588,9 +1607,9 @@ select.finp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 </section>
 
 <!-- PROJECTS -->
-<section id="projects" style="padding:7rem 4rem;background:var(--dark)">
+<section id="projects">
   <div style="max-width:1200px;margin:0 auto">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem">
+    <div class="proj-hd" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem">
       <div>
         <div class="eyebrow rv" style="color:rgba(255,255,255,.35)" data-i="proj_eyebrow">Our Projects</div>
         <h2 class="sh2 rv d1" style="color:#fff" data-i="proj_h2">Latest Projects &amp; Achievements</h2>
