@@ -205,6 +205,25 @@ footer{background:var(--dark);padding:4rem 4rem 2rem}
   .prod-inner{grid-template-columns:1fr}
   .prod-img{min-height:260px}
   .prods-section,.compare-section{padding:4rem 1.5rem}
+  .compare-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media(hover:none),(pointer:coarse){
+  body{cursor:auto !important}
+  .cd,.cr{display:none !important}
+}
+@media(max-width:480px){
+  .prod-tabs{overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+  .prod-tabs::-webkit-scrollbar{display:none}
+  .prod-info{padding:1.25rem}
+  .prod-info h2{font-size:1.5rem}
+  .prod-actions{flex-direction:column}
+  .btn-req,.btn-dl{width:100%;justify-content:center}
+  .page-hero{padding:0 1rem 2rem !important;min-height:260px}
+  .fbot{flex-direction:column;align-items:flex-start;gap:.5rem}
+  .foot-top{grid-template-columns:1fr !important}
+  footer{padding:3rem 1rem 1.5rem}
 }
 </style>
 </head>

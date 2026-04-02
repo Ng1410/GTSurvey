@@ -212,6 +212,20 @@ footer{background:var(--dark);padding:4rem 4rem 2rem}
   .prt-products{grid-template-columns:1fr 1fr}
   .prt-stats{grid-template-columns:1fr 1fr}
 }
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media(hover:none),(pointer:coarse){
+  body{cursor:auto !important}
+  .cd,.cr{display:none !important}
+}
+@media(max-width:480px){
+  .prt-products{grid-template-columns:1fr !important}
+  .prt-stats{grid-template-columns:1fr 1fr !important}
+  .page-hero{padding:0 1rem 2rem !important;min-height:260px}
+  .fbot{flex-direction:column;align-items:flex-start;gap:.5rem}
+  .foot-top{grid-template-columns:1fr !important}
+  footer{padding:3rem 1rem 1.5rem}
+}
 </style>
 </head>
 <body>
