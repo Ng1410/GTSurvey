@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Products &mdash; GT Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#2E7D32;--g2:#3CA058;--g3:#e8f5ed;--g4:#c8e6c9;--g5:#1B5E20;
+  --dark:#0d1410;--dark2:#141f17;--mid:#3a4a3e;--muted:#6b7c6d;
+  --light:#f4f7f4;--white:#fff;--border:rgba(46,125,50,0.13);
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.65;
+  background:var(--white);color:var(--dark);overflow-x:hidden;cursor:none;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;letter-spacing:-.02em}
+/* CURSOR */
+.cd{position:fixed;width:8px;height:8px;background:var(--g);border-radius:50%;
+  pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+.cr{position:fixed;width:36px;height:36px;border:1.5px solid var(--g);border-radius:50%;
+  pointer-events:none;z-index:9998;transform:translate(-50%,-50%);
+  transition:width .18s var(--ease),height .18s var(--ease),opacity .18s;opacity:.55}
+.cr.big{width:58px;height:58px;background:rgba(46,125,50,.07);opacity:.9}
+/* PROGRESS */
+#pb{position:fixed;top:0;left:0;height:2.5px;background:linear-gradient(90deg,var(--g),var(--g2));
+  z-index:3000;width:0;transition:width .07s linear}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 3.5rem;height:68px;
+  display:flex;align-items:center;justify-content:space-between;transition:all .4s var(--ease)}
+nav.s{background:rgba(255,255,255,.96);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border)}
+.nlogo{display:flex;align-items:center;cursor:none;text-decoration:none}
+.nlinks{display:flex;gap:1.8rem;list-style:none}
+.nlinks a{text-decoration:none;font-size:13px;font-weight:500;color:var(--mid);
+  letter-spacing:.02em;position:relative;transition:color .2s;cursor:none;white-space:nowrap}
+.nlinks a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;
+  background:var(--g);transition:width .3s var(--ease)}
+.nlinks a:hover,.nlinks a.active{color:var(--g)}
+.nlinks a:hover::after,.nlinks a.active::after{width:100%}
+.ncta{background:var(--g);color:#fff;border:none;padding:10px 20px;border-radius:6px;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .2s;white-space:nowrap}
+.ncta:hover{background:var(--g2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(46,125,50,.3)}
+.nlang{font-size:13px;color:var(--mid);cursor:pointer;display:flex;align-items:center;
+  gap:4px;position:relative;font-weight:500;user-select:none}
+.nlang-dd{position:absolute;top:130%;right:0;background:white;border:1px solid var(--border);
+  border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.1);display:none;min-width:140px;
+  overflow:hidden;z-index:100}
+.nlang-dd.open{display:block}
+.nlang-dd button{display:block;width:100%;padding:10px 16px;background:none;border:none;
+  font-size:13px;cursor:pointer;text-align:left;transition:background .15s;
+  font-family:'DM Sans',sans-serif;color:var(--dark)}
+.nlang-dd button:hover{background:var(--g3)}
+/* MOBILE MENU */
+.hmb{display:none;flex-direction:column;gap:5px;background:none;border:none;
+  cursor:pointer;padding:4px;z-index:1001}
+.hmb span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s var(--ease)}
+nav.s .hmb span{background:var(--dark)}
+.hmb.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hmb.open span:nth-child(2){opacity:0;transform:translateX(-8px)}
+.hmb.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#mobileMenu{display:none;position:fixed;inset:0;background:rgba(10,20,12,.97);z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;gap:1.75rem}
+#mobileMenu a{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#fff;
+  text-decoration:none;transition:color .2s}
+#mobileMenu a:hover{color:var(--g2)}
+#mobileMenu .mcta{background:var(--g);color:#fff;border:none;padding:14px 40px;
+  border-radius:8px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:.5rem}
+/* REVEAL ANIMATIONS */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rv.in{opacity:1;transform:translateY(0)}
+.rvl{opacity:0;transform:translateX(-32px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rvl.in{opacity:1;transform:translateX(0)}
+.rvr{opacity:0;transform:translateX(32px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rvr.in{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+/* BACK TO TOP */
+.btop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--g);
+  border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;opacity:0;transform:translateY(10px);
+  transition:all .3s var(--ease);z-index:500}
+.btop.on{opacity:1;transform:translateY(0)}
+.btop:hover{background:var(--g2);transform:translateY(-3px)}
+.btop svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round}
+/* SHARED ELEMENTS */
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--g);margin-bottom:.875rem;display:block}
+.eyebrow-lt{color:rgba(255,255,255,.4)}
+.sh2{font-size:clamp(1.9rem,3vw,2.75rem);font-weight:800;line-height:1.1;color:var(--dark)}
+.sh2-lt{color:#fff}
+/* MARQUEE */
+.mq{padding:13px 0;background:var(--g);overflow:hidden}
+.mq-track{display:flex;gap:3rem;white-space:nowrap;animation:mqanim 30s linear infinite}
+.mq-item{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
+  color:rgba(255,255,255,.65);letter-spacing:.1em;text-transform:uppercase;
+  flex-shrink:0;display:flex;align-items:center;gap:.875rem}
+.mq-item::after{content:'\25C6';color:rgba(255,255,255,.2);font-size:7px}
+@keyframes mqanim{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* PAGE HERO */
+.page-hero{height:44vh;min-height:300px;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;padding:0 4rem 3rem}
+.ph-bg{position:absolute;inset:0}
+.ph-bg img{width:100%;height:100%;object-fit:cover}
+.ph-bg::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 100%)}
+.ph-content{position:relative;z-index:1;max-width:1200px;width:100%;margin:0 auto}
+.ph-content .eyebrow{color:rgba(255,255,255,.55)}
+.ph-content h1{font-size:clamp(2.2rem,4vw,3.5rem);font-weight:800;color:#fff;
+  line-height:1.1;margin-top:.5rem}
+.ph-content p{color:rgba(255,255,255,.6);font-size:16px;font-weight:300;
+  margin-top:.625rem;max-width:540px;line-height:1.6}
+/* PARTNER BANNERS */
+.bwrap{overflow:hidden;margin-bottom:.875rem}
+.btrack{display:flex;gap:.875rem;animation:bscr 38s linear infinite}
+.btrack.rev{animation:bscr-r 38s linear infinite}
+.btrack img{height:90px;width:auto;border-radius:8px;object-fit:cover;flex-shrink:0;
+  border:1px solid rgba(255,255,255,.06)}
+@keyframes bscr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes bscr-r{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+/* FOOTER */
+footer{background:var(--dark);padding:4rem 4rem 2rem}
+.foot-inner{max-width:1200px;margin:0 auto}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+  padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.fb{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:.5rem}
+.fb span{color:var(--g2)}
+.ftag{font-size:13px;color:rgba(255,255,255,.3);line-height:1.6;font-weight:300;max-width:240px}
+.fsoc{display:flex;gap:8px;margin-top:1.25rem}
+.fsocb{width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;
+  justify-content:center;cursor:pointer;transition:all .2s}
+.fsocb:hover{background:var(--g)}
+.fsocb svg{width:13px;height:13px;fill:rgba(255,255,255,.4)}
+.fsocb:hover svg{fill:#fff}
+.fcol h5{font-size:11px;font-weight:700;color:rgba(255,255,255,.3);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:.875rem}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.fcol a{font-size:13px;color:rgba(255,255,255,.28);text-decoration:none;
+  font-weight:300;transition:color .2s;cursor:pointer}
+.fcol a:hover{color:var(--g2)}
+.fbot{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem}
+.fcopy{font-size:12px;color:rgba(255,255,255,.16)}
+.fcopy span{color:var(--g2)}
+@media(max-width:900px){
+  nav{padding:0 1.25rem}
+  .nlinks{display:none}
+  .hmb{display:flex}
+  #langWrap,.ncta{display:none}
+  .foot-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .page-hero{padding:0 1.5rem 2rem}
+}
+
+.prod-filters{display:flex;gap:.75rem;margin-bottom:3rem;flex-wrap:wrap}
+.pfilter{background:#fff;color:var(--mid);border:1.5px solid var(--border);padding:8px 20px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.pfilter.active,.pfilter:hover{background:var(--g);color:#fff;border-color:var(--g)}
+.prod-detail{background:#fff;border-radius:20px;border:1px solid var(--border);overflow:hidden;margin-bottom:2.5rem;transition:all .3s var(--ease)}
+.prod-detail:hover{box-shadow:0 20px 50px rgba(46,125,50,.1);border-color:var(--g4)}
+.prod-inner{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.prod-img{background:linear-gradient(135deg,var(--g3),#d8f0df);display:flex;align-items:center;justify-content:center;min-height:380px;position:relative;overflow:hidden}
+.prod-img img{width:82%;max-height:340px;object-fit:contain;transition:transform .5s var(--ease);filter:drop-shadow(0 12px 32px rgba(46,125,50,.15))}
+.prod-detail:hover .prod-img img{transform:scale(1.04) translateY(-4px)}
+.prod-badge-wrap{position:absolute;top:18px;left:18px;display:flex;gap:7px}
+.pbadge{background:var(--g);color:#fff;font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}
+.pbadge.accent{background:#E65100}
+.prod-info{padding:2.25rem}
+.prod-info h2{font-size:2rem;font-weight:800;color:var(--dark);letter-spacing:-.025em;margin-bottom:.3rem}
+.prod-sub{font-size:13px;color:var(--g);font-weight:600;margin-bottom:.875rem}
+.prod-desc{font-size:14.5px;color:var(--muted);line-height:1.75;font-weight:300}
+.prod-tabs{display:flex;gap:0;margin-top:1.5rem;border-bottom:2px solid var(--border)}
+.ptab{padding:9px 18px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif;transition:color .2s;position:relative}
+.ptab.active{color:var(--g)}
+.ptab.active::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:2px;background:var(--g);border-radius:2px 2px 0 0}
+.prod-tab-content{padding-top:1.25rem}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table tr{border-bottom:1px solid var(--border)}.spec-table tr:last-child{border-bottom:none}
+.spec-table td{padding:9px 0;font-size:13.5px}
+.spec-table td:first-child{color:var(--muted);width:55%}
+.spec-table td:last-child{font-weight:600;color:var(--dark)}
+.feat-list{display:flex;flex-direction:column;gap:.5rem;padding-top:1rem}
+.feat-item{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:var(--mid)}
+.feat-item::before{content:'';width:6px;height:6px;background:var(--g);border-radius:50%;flex-shrink:0;margin-top:5px}
+.soft-tags{display:flex;flex-wrap:wrap;gap:.4rem;padding-top:1rem}
+.stag{background:var(--g3);color:var(--g);border:1px solid var(--g4);font-size:11.5px;font-weight:600;padding:4px 11px;border-radius:20px}
+.prod-actions{display:flex;gap:.75rem;margin-top:1.75rem;flex-wrap:wrap}
+.btn-req{background:var(--g);color:#fff;border:none;padding:12px 24px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:7px}
+.btn-req:hover{background:var(--g2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(46,125,50,.3)}
+.btn-dl{background:var(--g3);color:var(--g);border:1.5px solid var(--g4);padding:12px 24px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-dl:hover{background:var(--g4)}
+.compare-section{padding:5rem 4rem;background:var(--light)}
+.compare-inner{max-width:1200px;margin:0 auto}
+.compare-table{width:100%;border-collapse:collapse;margin-top:2.5rem;border-radius:12px;overflow:hidden}
+.compare-table th{text-align:left;padding:.9rem 1.1rem;background:var(--dark);color:rgba(255,255,255,.65);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.compare-table td{padding:.8rem 1.1rem;font-size:13.5px;border-bottom:1px solid var(--border)}
+.compare-table td:first-child{font-weight:600;color:var(--mid)}
+.compare-table tr:hover td{background:var(--g3)}
+.chk{color:var(--g);font-weight:700}
+.prods-section{padding:5rem 4rem;background:var(--light)}
+.prods-inner{max-width:1200px;margin:0 auto}
+@media(max-width:900px){
+  .prod-inner{grid-template-columns:1fr}
+  .prod-img{min-height:260px}
+  .prods-section,.compare-section{padding:4rem 1.5rem}
+}
+</style>
+</head>
+<body>
+<div id="pb"></div><div class="cd" id="cd"></div><div class="cr" id="cr"></div>
+<div id="mobileMenu"><a href="index.html" onclick="closeMobile()">Home</a><a href="index.html#about" onclick="closeMobile()">About Us</a><a href="services.html" onclick="closeMobile()">Services</a><a href="news.html" onclick="closeMobile()">News</a><a href="partners.html" onclick="closeMobile()">Partners</a><a href="products.html" onclick="closeMobile()">Products</a><a href="index.html#contact" onclick="closeMobile()">Contact Us</a><button class="mcta" onclick="closeMobile();location.href='index.html#contact'">Request a Quote</button></div><nav id="nav"><a class="nlogo" href="index.html"><svg width="90" height="52" viewBox="0 0 90 52" fill="none"><g transform="translate(14,0)"><svg width="57" height="34" viewBox="0 0 57 34" fill="none"><path d="M50 0.00146484C54 0.00330478 57 5.00146 57 8H46V34.0001H38V31.5001H41V30.0001H38V28.5001H43V27.0001H38V25.0001H41V23.5001H38V22.0001H43V20.5001H38V19.0001H41V17.5001H38V15.5001H43V14.0001H38V12.0001H41V10.5001H38V8.00006C31 8.16672 17.7 8.00006 14.5 8.00006C10.5 8.00006 8.00002 12.3334 7.50002 14.5001V19.0001C9.50002 24.6001 14 26.3334 16 26.5001H18.5C20.9 26.5001 22.8333 24.8334 23.5 24.0001V22.0001C22 22.0001 19.8 21.9995 19 22.0001C17 22.0015 17 20.6667 17 20.0001V20.0001L17 16.0015C17 14.5029 18 14.0001 19 14.0001H31.5V27.0001C28.3 31.4001 23.8333 33.1667 22 33.5001H13C4.20002 31.1001 0.666672 23.8334 0 20.5001V12.5001C1.2 4.90006 7.50002 1.00146 12.5 0C23.1667 0.166667 44.7847 -0.000934144 50 0.00146484Z" fill="#3CA058"/></svg></g><text x="0" y="50" font-family="Georgia,serif" font-size="13" fill="#3CA058" letter-spacing="4" font-style="italic">survey</text></svg></a><ul class="nlinks"><li><a href="index.html" data-i="nav_home">Home</a></li><li><a href="index.html#about" data-i="nav_about">About Us</a></li><li><a href="services.html" data-i="nav_services">Services</a></li><li><a href="index.html#projects" data-i="nav_projects">Projects</a></li><li><a href="news.html" data-i="nav_news">News</a></li><li><a href="partners.html" data-i="nav_partners">Partners</a></li><li><a href="products.html" class="active" data-i="nav_products">Products</a></li><li><a href="index.html#contact" data-i="nav_contact">Contact Us</a></li></ul><div style="display:flex;align-items:center;gap:1rem"><div class="nlang" id="langWrap"><span id="langLabel">En</span><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div class="nlang-dd" id="langDd"><button onclick="setLang('En')">&#127468;&#127463; English</button><button onclick="setLang('Geo')">&#127468;&#127466; &#4325;&#4304;&#4320;&#4311;&#4323;&#4314;&#4312;</button><button onclick="setLang('Ru')">&#127479;&#127482; &#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</button></div></div><button class="hmb" id="hmb" onclick="toggleMobile()"><span></span><span></span><span></span></button><button class="ncta" onclick="location.href='index.html#contact'" data-i="nav_cta">Request a quote</button></div></nav>
+<div class="page-hero"><div class="ph-bg"><img src="images/img0110.png" alt="Products"></div><div class="ph-content"><div class="eyebrow" data-i="prod_eyebrow">Products</div><h1>Professional Geodetic<br>Equipment &amp; Technology</h1><p>Official representatives of GreenValley International, 3D PluraView &amp; Menci Software &mdash; supplying the most advanced LiDAR and photogrammetric equipment in the Caucasus.</p></div></div><div class="mq"><div class="mq-track"><span class="mq-item">LiGrip O2</span><span class="mq-item">LiMobile M2</span><span class="mq-item">LiAir H600</span><span class="mq-item">LiAir H800</span><span class="mq-item">3D PluraView</span><span class="mq-item">LiGrip O2 Lite</span><span class="mq-item">LiGrip O2</span><span class="mq-item">LiMobile M2</span><span class="mq-item">LiAir H600</span><span class="mq-item">LiAir H800</span><span class="mq-item">3D PluraView</span><span class="mq-item">LiGrip O2 Lite</span></div></div><section class="prods-section"><div class="prods-inner"><div class="prod-filters rv"><button class="pfilter active" onclick="filterProds('all',this)">All Products</button><button class="pfilter" onclick="filterProds('lidar',this)">LiDAR Scanners</button><button class="pfilter" onclick="filterProds('aerial',this)">Aerial Systems</button><button class="pfilter" onclick="filterProds('display',this)">3D Displays</button></div><div class="prod-detail rv" id="ligrip"><div class="prod-inner" style=""><div class="prod-img" style=""><img src="images/img0111.png" alt="LiGrip O2"><div class="prod-badge-wrap"><span class="pbadge">GVI</span><span class="pbadge  accent">Flagship</span></div></div><div class="prod-info" style=""><h2>LiGrip O2</h2><div class="prod-sub">Next-Generation Handheld SLAM LiDAR Scanner</div><p class="prod-desc">GVI's flagship handheld SLAM scanner. Integrates LiDAR, panoramic cameras, visual SLAM cameras and GNSS for high-precision all-directional data acquisition.</p><div class="prod-tabs"><button class="ptab active" onclick="switchTab(this,'ligrip_specs')">Specifications</button><button class="ptab" onclick="switchTab(this,'ligrip_feats')">Features</button><button class="ptab" onclick="switchTab(this,'ligrip_soft')">Software</button></div><div class="prod-tab-content"><div class="tab-panel active" id="ligrip_specs"><table class="spec-table"><tr><td>Weight</td><td>2.2 kg</td></tr><tr><td>Absolute Accuracy</td><td>< 3 cm</td></tr><tr><td>Scan Rate</td><td>640,000 pts/s</td></tr><tr><td>Max Range</td><td>300 m</td></tr><tr><td>Panoramic Camera</td><td>12 MP ×3</td></tr><tr><td>VSLAM Camera</td><td>1.3 MP ×2</td></tr><tr><td>FOV</td><td>280° × 360°</td></tr><tr><td>Storage</td><td>512 GB SSD</td></tr></table></div><div class="tab-panel" id="ligrip_feats"><div class="feat-list"><div class="feat-item">All-directional acquisition without environmental limits</div><div class="feat-item">Integrates LiDAR + panoramic + SLAM cameras + GNSS</div><div class="feat-item">Works indoors, outdoors, GPS-denied environments</div><div class="feat-item">Real-time point cloud preview</div><div class="feat-item">Auto-calibration & loop closure correction</div></div></div><div class="tab-panel" id="ligrip_soft"><div class="soft-tags"><span class="stag">LiDAR360</span><span class="stag">LiDAR360MLS</span><span class="stag">CloudCompare</span><span class="stag">LiShare</span></div></div></div><div class="prod-actions"><button class="btn-req" onclick="location.href='index.html#contact'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.95 12"/></svg>Request Information</button><button class="btn-dl" onclick="alert('Datasheet available on request. Contact us at office@gtsurvey.ge')">Download Datasheet</button></div></div></div></div><div class="prod-detail rv" id="limobile"><div class="prod-inner" style="direction:rtl"><div class="prod-img" style="direction:ltr"><img src="images/img0112.png" alt="LiMobile M2"><div class="prod-badge-wrap"><span class="pbadge">GVI</span></div></div><div class="prod-info" style="direction:ltr"><h2>LiMobile M2</h2><div class="prod-sub">Dual LiDAR Mobile Mapping System</div><p class="prod-desc">Integrates dual LiDAR (30° tilted/horizontal) and Ladybug5+ panoramic camera for 3D road and environment mapping. Laser SLAM enables GPS-denied scanning.</p><div class="prod-tabs"><button class="ptab active" onclick="switchTab(this,'limobile_specs')">Specifications</button><button class="ptab" onclick="switchTab(this,'limobile_feats')">Features</button><button class="ptab" onclick="switchTab(this,'limobile_soft')">Software</button></div><div class="prod-tab-content"><div class="tab-panel active" id="limobile_specs"><table class="spec-table"><tr><td>Scan Rate</td><td>1,280,000 pts/s (Dual)</td></tr><tr><td>Absolute Accuracy</td><td>≤ 5 cm</td></tr><tr><td>Max Range</td><td>300 m</td></tr><tr><td>Panorama Camera</td><td>30 MP</td></tr><tr><td>LiDAR Config</td><td>Dual (30° + horizontal)</td></tr><tr><td>Technology</td><td>Laser SLAM</td></tr></table></div><div class="tab-panel" id="limobile_feats"><div class="feat-list"><div class="feat-item">Dual LiDAR for complete environment capture</div><div class="feat-item">GPS-denied scanning via laser SLAM</div><div class="feat-item">Road asset extraction & powerline analysis</div><div class="feat-item">Integrated 30MP panoramic camera</div></div></div><div class="tab-panel" id="limobile_soft"><div class="soft-tags"><span class="stag">LiDAR360MLS</span><span class="stag">LiDAR360</span><span class="stag">CloudCompare</span></div></div></div><div class="prod-actions"><button class="btn-req" onclick="location.href='index.html#contact'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.95 12"/></svg>Request Information</button><button class="btn-dl" onclick="alert('Datasheet available on request. Contact us at office@gtsurvey.ge')">Download Datasheet</button></div></div></div></div><div class="prod-detail rv" id="ligrip-lite"><div class="prod-inner" style=""><div class="prod-img" style=""><img src="images/img0113.png" alt="LiGrip O2 Lite"><div class="prod-badge-wrap"><span class="pbadge">GVI</span><span class="pbadge  accent">NEW</span></div></div><div class="prod-info" style=""><h2>LiGrip O2 Lite</h2><div class="prod-sub">Latest-Generation Handheld SLAM Product</div><p class="prod-desc">Uses MLF-SLAM multi-sensor fusion technology. Overcomes mapping challenges in featureless environments — airports, beaches, rivers — achieving centimeter-level accuracy.</p><div class="prod-tabs"><button class="ptab active" onclick="switchTab(this,'ligrip_lite_specs')">Specifications</button><button class="ptab" onclick="switchTab(this,'ligrip_lite_feats')">Features</button><button class="ptab" onclick="switchTab(this,'ligrip_lite_soft')">Software</button></div><div class="prod-tab-content"><div class="tab-panel active" id="ligrip_lite_specs"><table class="spec-table"><tr><td>Weight</td><td>1.3 kg</td></tr><tr><td>Technology</td><td>MLF-SLAM</td></tr><tr><td>Environments</td><td>Indoor/Outdoor/Featureless</td></tr><tr><td>Accuracy</td><td>Centimeter-level</td></tr><tr><td>Battery Life</td><td>3+ hours</td></tr></table></div><div class="tab-panel" id="ligrip_lite_feats"><div class="feat-list"><div class="feat-item">MLF-SLAM multi-sensor fusion positioning</div><div class="feat-item">Works in airports, beaches, rivers</div><div class="feat-item">Centimeter-level accuracy in all scenarios</div><div class="feat-item">Lightweight 1.3kg for field mobility</div></div></div><div class="tab-panel" id="ligrip_lite_soft"><div class="soft-tags"><span class="stag">LiDAR360</span><span class="stag">CloudCompare</span></div></div></div><div class="prod-actions"><button class="btn-req" onclick="location.href='index.html#contact'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.95 12"/></svg>Request Information</button><button class="btn-dl" onclick="alert('Datasheet available on request. Contact us at office@gtsurvey.ge')">Download Datasheet</button></div></div></div></div><div class="prod-detail rv" id="liair"><div class="prod-inner" style="direction:rtl"><div class="prod-img" style="direction:ltr"><img src="images/img0114.png" alt="LiAir H600"><div class="prod-badge-wrap"><span class="pbadge">GVI</span><span class="pbadge  accent">Popular</span></div></div><div class="prod-info" style="direction:ltr"><h2>LiAir H600</h2><div class="prod-sub">Lightweight Intelligent All-Terrain Aerial LiDAR</div><p class="prod-desc">Fully integrated aerial LiDAR mapping system. Exceptional precision across any terrain — urban environments, dense forests, mountainous regions.</p><div class="prod-tabs"><button class="ptab active" onclick="switchTab(this,'liair_specs')">Specifications</button><button class="ptab" onclick="switchTab(this,'liair_feats')">Features</button><button class="ptab" onclick="switchTab(this,'liair_soft')">Software</button></div><div class="prod-tab-content"><div class="tab-panel active" id="liair_specs"><table class="spec-table"><tr><td>Type</td><td>Aerial LiDAR System</td></tr><tr><td>Coverage</td><td>All-Terrain</td></tr><tr><td>Integration</td><td>Full GNSS + IMU</td></tr><tr><td>Application</td><td>Large-Scale Mapping</td></tr></table></div><div class="tab-panel" id="liair_feats"><div class="feat-list"><div class="feat-item">Lightweight design for easy UAV integration</div><div class="feat-item">Intelligent all-terrain performance</div><div class="feat-item">Full GNSS + IMU precise positioning</div><div class="feat-item">Compatible with major UAV platforms</div></div></div><div class="tab-panel" id="liair_soft"><div class="soft-tags"><span class="stag">LiDAR360</span><span class="stag">LiShare</span><span class="stag">CloudCompare</span></div></div></div><div class="prod-actions"><button class="btn-req" onclick="location.href='index.html#contact'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.95 12"/></svg>Request Information</button><button class="btn-dl" onclick="alert('Datasheet available on request. Contact us at office@gtsurvey.ge')">Download Datasheet</button></div></div></div></div><div class="prod-detail rv" id="plura"><div class="prod-inner" style=""><div class="prod-img" style=""><img src="images/img0115.png" alt="3D PluraView 28""><div class="prod-badge-wrap"><span class="pbadge">PluraView</span></div></div><div class="prod-info" style=""><h2>3D PluraView 28"</h2><div class="prod-sub">Passive Stereo 3D Monitor for Photogrammetry</div><p class="prod-desc">Schneider Digital's next-generation passive stereo 3D display. Pixel-precise stereoscopic visualization with the highest degrees of detail and contrast.</p><div class="prod-tabs"><button class="ptab active" onclick="switchTab(this,'plura_specs')">Specifications</button><button class="ptab" onclick="switchTab(this,'plura_feats')">Features</button><button class="ptab" onclick="switchTab(this,'plura_soft')">Software</button></div><div class="prod-tab-content"><div class="tab-panel active" id="plura_specs"><table class="spec-table"><tr><td>Screen Size</td><td>28"</td></tr><tr><td>Resolution</td><td>4K UHD</td></tr><tr><td>Refresh Rate</td><td>Up to 120 Hz</td></tr><tr><td>Color Depth</td><td>10-bit per pixel</td></tr><tr><td>Technology</td><td>Passive Stereo 3D</td></tr><tr><td>Manufacturer</td><td>Schneider Digital</td></tr></table></div><div class="tab-panel" id="plura_feats"><div class="feat-list"><div class="feat-item">Pixel-precise stereoscopic 3D visualization</div><div class="feat-item">Highest detail and contrast in class</div><div class="feat-item">Flicker-free at 120Hz</div><div class="feat-item">Normal daylight office conditions</div></div></div><div class="tab-panel" id="plura_soft"><div class="soft-tags"><span class="stag">Metashape</span><span class="stag">Pix4D</span><span class="stag">SURE</span><span class="stag">INPHO</span></div></div></div><div class="prod-actions"><button class="btn-req" onclick="location.href='index.html#contact'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.95 12"/></svg>Request Information</button><button class="btn-dl" onclick="alert('Datasheet available on request. Contact us at office@gtsurvey.ge')">Download Datasheet</button></div></div></div></div><div class="prod-detail rv" id="liair800"><div class="prod-inner" style="direction:rtl"><div class="prod-img" style="direction:ltr"><img src="images/img0116.png" alt="LiAir H800"><div class="prod-badge-wrap"><span class="pbadge">GVI</span></div></div><div class="prod-info" style="direction:ltr"><h2>LiAir H800</h2><div class="prod-sub">Professional Long-Range Aerial LiDAR System</div><p class="prod-desc">High-performance aerial LiDAR for large-scale projects requiring extended range and exceptional data density. Superior point cloud quality for demanding applications.</p><div class="prod-tabs"><button class="ptab active" onclick="switchTab(this,'liair800_specs')">Specifications</button><button class="ptab" onclick="switchTab(this,'liair800_feats')">Features</button><button class="ptab" onclick="switchTab(this,'liair800_soft')">Software</button></div><div class="prod-tab-content"><div class="tab-panel active" id="liair800_specs"><table class="spec-table"><tr><td>Type</td><td>Aerial LiDAR System</td></tr><tr><td>Max Range</td><td>800 m</td></tr><tr><td>Positioning</td><td>GNSS + IMU</td></tr><tr><td>Application</td><td>Corridor, Powerline, Urban</td></tr></table></div><div class="tab-panel" id="liair800_feats"><div class="feat-list"><div class="feat-item">800m detection range for high-altitude operations</div><div class="feat-item">Powerline inspection & corridor mapping</div><div class="feat-item">Urban planning & infrastructure survey</div><div class="feat-item">Superior point cloud density</div></div></div><div class="tab-panel" id="liair800_soft"><div class="soft-tags"><span class="stag">LiDAR360</span><span class="stag">LiDAR360MLS</span><span class="stag">LiPowerline</span></div></div></div><div class="prod-actions"><button class="btn-req" onclick="location.href='index.html#contact'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.95 12"/></svg>Request Information</button><button class="btn-dl" onclick="alert('Datasheet available on request. Contact us at office@gtsurvey.ge')">Download Datasheet</button></div></div></div></div></div></section><section class="compare-section"><div class="compare-inner"><div class="eyebrow rv">Product Comparison</div><h2 class="sh2 rv d1">Compare LiDAR Systems</h2><p class="rv d2" style="font-size:14px;color:var(--muted);margin-top:.75rem;font-weight:300">Side-by-side comparison of handheld and aerial LiDAR platforms. <a href="index.html#contact" style="color:var(--g)">Contact us</a> to find the right solution.</p><div style="overflow-x:auto;margin-top:2.5rem" class="rv d3"><table class="compare-table"><thead><tr><th>Specification</th><th>LiGrip O2</th><th>LiGrip O2 Lite</th><th>LiMobile M2</th><th>LiAir H600</th><th>LiAir H800</th></tr></thead><tbody><tr><td>Type</td><td>Handheld SLAM</td><td>Handheld SLAM</td><td>Mobile Mapping</td><td>Aerial LiDAR</td><td>Aerial LiDAR</td></tr><tr><td>Weight</td><td>2.2 kg</td><td>1.3 kg</td><td>System kit</td><td>Drone payload</td><td>Drone payload</td></tr><tr><td>Accuracy</td><td>&lt;3 cm</td><td>cm-level</td><td>&#8804;5 cm</td><td>cm-level</td><td>cm-level</td></tr><tr><td>Scan Rate</td><td>640K pts/s</td><td>&mdash;</td><td>1.28M pts/s</td><td>High density</td><td>Very high</td></tr><tr><td>Max Range</td><td>300 m</td><td>&mdash;</td><td>300 m</td><td>&mdash;</td><td>800 m</td></tr><tr><td>GPS-Denied</td><td class="chk">&#10003;</td><td class="chk">&#10003;</td><td class="chk">&#10003;</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>Indoor Use</td><td class="chk">&#10003;</td><td class="chk">&#10003;</td><td class="chk">&#10003;</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div></section>
+<footer><div class="foot-inner"><div class="foot-top"><div><div class="fb">GT <span>Survey</span></div><p class="ftag" data-i="foot_tag">Precision at the Target.</p><div class="fsoc"><div class="fsocb"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></div><div class="fsocb"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></div><div class="fsocb"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div><div class="fsocb"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg></div><div class="fsocb"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96C1 8.12 1 12 1 12s0 3.88.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.88 23 12 23 12s0-3.88-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></div></div></div><div class="fcol"><h5>Company</h5><ul><li><a href="index.html#about">About Us</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="news.html">News</a></li><li><a href="index.html#contact">Contact</a></li></ul></div><div class="fcol"><h5>Services</h5><ul><li><a href="services.html#data">LiDAR Scanning</a></li><li><a href="services.html#geodesy">Traditional Geodesy</a></li><li><a href="services.html#gis">GIS Solutions</a></li><li><a href="services.html#analytics">Digital Twins</a></li></ul></div><div class="fcol"><h5>Products</h5><ul><li><a href="products.html#ligrip">LiGrip O2</a></li><li><a href="products.html#limobile">LiMobile M2</a></li><li><a href="products.html#liair">LiAir H600</a></li><li><a href="products.html#plura">PluraView 3D</a></li></ul></div></div><div class="fbot"><span class="fcopy">&copy; 2025 <span>GT Survey</span>. All rights reserved. &nbsp;&middot;&nbsp; gtsurvey.ge</span><span class="fcopy">office@gtsurvey.ge &nbsp;&middot;&nbsp; (+995) 598 30 20 15</span></div></div></footer>
+<button class="btop" id="btop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button>
+<script>
+
+// CURSOR
+var cd=document.getElementById('cd'),cr=document.getElementById('cr');
+var mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.card,.prod-detail,.prtcard,.ncard,.wcard').forEach(function(el){
+  el.addEventListener('mouseenter',function(){cr.classList.add('big')});
+  el.addEventListener('mouseleave',function(){cr.classList.remove('big')});
+});
+// NAV + PROGRESS + BTOP
+window.addEventListener('scroll',function(){
+  var p=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  document.getElementById('pb').style.width=p+'%';
+  document.getElementById('nav').classList.toggle('s',window.scrollY>60);
+  var b=document.getElementById('btop');if(b)b.classList.toggle('on',window.scrollY>400);
+});
+// MOBILE MENU
+function toggleMobile(){
+  var m=document.getElementById('mobileMenu'),b=document.getElementById('hmb');
+  var open=m.style.display==='flex';
+  m.style.display=open?'none':'flex';
+  b.classList.toggle('open',!open);
+  document.body.style.overflow=open?'':'hidden';
+}
+function closeMobile(){
+  document.getElementById('mobileMenu').style.display='none';
+  document.getElementById('hmb').classList.remove('open');
+  document.body.style.overflow='';
+}
+// I18N
+var I18N={
+  En:{nav_home:"Home",nav_about:"About Us",nav_services:"Services",nav_projects:"Projects",nav_news:"News",nav_partners:"Partners",nav_products:"Products",nav_contact:"Contact Us",nav_cta:"Request a quote",stat_hours:"Flight Hours",stat_scan:"Hectares Scanned",stat_ortho:"Hectares Ortho",stat_arch:"Archaeological Ha",stat_proj:"Projects",stat_cad:"Cadastral Surveys",svc_eyebrow:"Our Services",svc_h2:"Our Full Spectrum of Services",proj_eyebrow:"Our Projects",proj_h2:"Latest Projects",news_eyebrow:"News & Updates",news_h2:"Industry News & Updates",partners_eyebrow:"Our Partners",partners_h2:"Trusted Industry Partners",prod_eyebrow:"Products",prod_h2:"Professional Equipment",contact_eyebrow:"Contact Us",contact_h2:"Let's Discuss Your Project",contact_lead:"Ready to start your next geodetic project? Contact us to discuss your requirements.",foot_tag:"Precision at the Target. Professional geodetic surveying across Georgia."},
+  Geo:{nav_home:"მთავარი",nav_about:"\u10e9\u10d5\u10d4\u10dc\u10e1 \u10e8\u10d4\u10e1\u10d0\u10ee\u10d4\u10d1",nav_services:"\u10e1\u10d4\u10e0\u10d5\u10d8\u10e1\u10d4\u10d1\u10d8",nav_projects:"\u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d4\u10d1\u10d8",nav_news:"\u10e1\u10d8\u10d0\u10ee\u10da\u10d4\u10d4\u10d1\u10d8",nav_partners:"\u10de\u10d0\u10e0\u10e2\u10dc\u10d8\u10dd\u10e0\u10d4\u10d1\u10d8",nav_products:"\u10de\u10e0\u10dd\u10d3\u10e3\u10e5\u10e2\u10d4\u10d1\u10d8",nav_contact:"\u10d9\u10dd\u10dc\u10e2\u10d0\u10e5\u10e2\u10d8",nav_cta:"\u10db\u10dd\u10d8\u10d7\u10ee\u10dd\u10d5\u10d4\u10d7 \u10e4\u10d0\u10e1\u10d8",stat_hours:"\u10dc\u10d0\u10e4\u10e0\u10d4\u10dc\u10d8 \u10e1\u10d0\u10d0\u10d7\u10d8",stat_scan:"\u10f0\u10d4\u10e5\u10e2\u10d0\u10e0\u10d8 \u10e1\u10d9\u10d0\u10dc\u10d8\u10e0\u10d4\u10d1\u10e3\u10da\u10d8",stat_ortho:"\u10f0\u10d4\u10e5\u10e2\u10d0\u10e0\u10d8 \u10dd\u10e0\u10d7\u10dd",stat_arch:"\u10d0\u10e0\u10e5\u10d4\u10dd\u10da\u10dd\u10d2\u10d8\u10e3\u10e0\u10d8",stat_proj:"\u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d4\u10d1\u10d8",stat_cad:"\u10d9\u10d0\u10d3\u10d0\u10e1\u10e2\u10e0\u10d8",svc_eyebrow:"\u10e9\u10d5\u10d4\u10dc\u10d8 \u10e1\u10d4\u10e0\u10d5\u10d8\u10e1\u10d4\u10d1\u10d8",svc_h2:"\u10e1\u10d4\u10e0\u10d5\u10d8\u10e1\u10d4\u10d1\u10d8\u10e1 \u10e1\u10e0\u10e3\u10da\u10d8 \u10e1\u10de\u10d4\u10e5\u10e2\u10e0\u10d8",proj_eyebrow:"\u10e9\u10d5\u10d4\u10dc\u10d8 \u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d4\u10d1\u10d8",proj_h2:"\u10e3\u10d0\u10ee\u10da\u10d4\u10e1\u10d8 \u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d4\u10d1\u10d8",news_eyebrow:"\u10e1\u10d8\u10d0\u10ee\u10da\u10d4\u10d4\u10d1\u10d8",news_h2:"\u10d8\u10dc\u10d3\u10e3\u10e1\u10e2\u10e0\u10d8\u10d8\u10e1 \u10e1\u10d8\u10d0\u10ee\u10da\u10d4\u10d4\u10d1\u10d8",partners_eyebrow:"\u10e9\u10d5\u10d4\u10dc\u10d8 \u10de\u10d0\u10e0\u10e2\u10dc\u10d8\u10dd\u10e0\u10d4\u10d1\u10d8",partners_h2:"\u10e1\u10d0\u10dc\u10d3\u10dd \u10de\u10d0\u10e0\u10e2\u10dc\u10d8\u10dd\u10e0\u10d4\u10d1\u10d8",prod_eyebrow:"\u10de\u10e0\u10dd\u10d3\u10e3\u10e5\u10e2\u10d4\u10d1\u10d8",prod_h2:"\u10de\u10e0\u10dd\u10e4\u10d4\u10e1\u10d8\u10dd\u10dc\u10d0\u10da\u10e3\u10e0\u10d8 \u10d0\u10e6\u10ed\u10e3\u10e0\u10d5\u10d8\u10da\u10dd\u10d1\u10d0",contact_eyebrow:"\u10d9\u10dd\u10dc\u10e2\u10d0\u10e5\u10e2\u10d8",contact_h2:"\u10d2\u10d0\u10dc\u10d5\u10d8\u10ee\u10d8\u10da\u10dd\u10d7 \u10d7\u10e5\u10d5\u10d4\u10dc\u10d8 \u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d8",contact_lead:"\u10db\u10d6\u10d0\u10d3 \u10ee\u10d0\u10e0\u10d7 \u10d3\u10d0\u10d8\u10ec\u10e7\u10dd\u10d7 \u10d7\u10e5\u10d5\u10d4\u10dc\u10d8 \u10d2\u10d4\u10dd\u10d3\u10d4\u10d6\u10d8\u10e3\u10e0\u10d8 \u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d8?",foot_tag:"\u10e1\u10d8\u10d6\u10e3\u10e1\u10e2\u10d4 \u10e1\u10d0\u10db\u10d8\u10d6\u10dc\u10d4\u10d6\u10d4."},
+  Ru:{nav_home:"Главная",nav_about:"\u041e \u043d\u0430\u0441",nav_services:"\u0423\u0441\u043b\u0443\u0433\u0438",nav_projects:"\u041f\u0440\u043e\u0435\u043a\u0442\u044b",nav_news:"\u041d\u043e\u0432\u043e\u0441\u0442\u0438",nav_partners:"\u041f\u0430\u0440\u0442\u043d\u0451\u0440\u044b",nav_products:"\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b",nav_contact:"\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u044b",nav_cta:"\u0417\u0430\u043f\u0440\u043e\u0441\u0438\u0442\u044c \u0446\u0435\u043d\u0443",stat_hours:"\u0427\u0430\u0441\u044b \u043f\u043e\u043b\u0451\u0442\u0430",stat_scan:"\u0413\u0435\u043a\u0442\u0430\u0440\u043e\u0432 \u043e\u0442\u0441\u043a\u0430\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043e",stat_ortho:"\u0413\u0435\u043a\u0442\u0430\u0440\u043e\u0432 \u043e\u0440\u0442\u043e",stat_arch:"\u0413\u0435\u043a\u0442\u0430\u0440\u043e\u0432 \u0430\u0440\u0445\u0435\u043e\u043b\u043e\u0433\u0438\u0438",stat_proj:"\u041f\u0440\u043e\u0435\u043a\u0442\u043e\u0432",stat_cad:"\u041a\u0430\u0434\u0430\u0441\u0442\u0440\u043e\u0432\u044b\u0445 \u0440\u0430\u0431\u043e\u0442",svc_eyebrow:"\u041d\u0430\u0448\u0438 \u0443\u0441\u043b\u0443\u0433\u0438",svc_h2:"\u041f\u043e\u043b\u043d\u044b\u0439 \u0441\u043f\u0435\u043a\u0442\u0440 \u0443\u0441\u043b\u0443\u0433",proj_eyebrow:"\u041d\u0430\u0448\u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u044b",proj_h2:"\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u044b",news_eyebrow:"\u041d\u043e\u0432\u043e\u0441\u0442\u0438",news_h2:"\u041d\u043e\u0432\u043e\u0441\u0442\u0438 \u0438\u043d\u0434\u0443\u0441\u0442\u0440\u0438\u0438",partners_eyebrow:"\u041d\u0430\u0448\u0438 \u043f\u0430\u0440\u0442\u043d\u0451\u0440\u044b",partners_h2:"\u041d\u0430\u0434\u0451\u0436\u043d\u044b\u0435 \u043f\u0430\u0440\u0442\u043d\u0451\u0440\u044b",prod_eyebrow:"\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b",prod_h2:"\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u043e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435",contact_eyebrow:"\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u044b",contact_h2:"\u041e\u0431\u0441\u0443\u0434\u0438\u043c \u0432\u0430\u0448 \u043f\u0440\u043e\u0435\u043a\u0442",contact_lead:"\u0413\u043e\u0442\u043e\u0432\u044b \u043d\u0430\u0447\u0430\u0442\u044c \u0433\u0435\u043e\u0434\u0435\u0437\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043f\u0440\u043e\u0435\u043a\u0442?",foot_tag:"\u0422\u043e\u0447\u043d\u043e\u0441\u0442\u044c \u0432 \u0446\u0435\u043b\u044c."}
+};
+var LANG=localStorage.getItem('gt_lang')||'En';
+function t(k){return(I18N[LANG]&&I18N[LANG][k])||I18N.En[k]||k}
+function applyLang(){
+  document.getElementById('langLabel').textContent=LANG;
+  document.querySelectorAll('[data-i]').forEach(function(el){var k=el.dataset.i;if(k)el.textContent=t(k)});
+}
+function setLang(l){LANG=l;localStorage.setItem('gt_lang',l);document.getElementById('langDd').classList.remove('open');applyLang()}
+document.getElementById('langWrap').addEventListener('click',function(e){e.stopPropagation();document.getElementById('langDd').classList.toggle('open')});
+document.addEventListener('click',function(){var dd=document.getElementById('langDd');if(dd)dd.classList.remove('open')});
+// REVEAL
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.07,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(function(el){obs.observe(el)});
+// COUNTERS
+var cobs=new IntersectionObserver(function(entries){entries.forEach(function(e){
+  if(e.isIntersecting&&!e.target.dataset.done){e.target.dataset.done='1';
+    var tgt=parseInt(e.target.dataset.t),sp=e.target.querySelector('span'),suf=sp?sp.textContent:'',s=performance.now();
+    (function u(n){var p=Math.min((n-s)/2200,1),ease=1-Math.pow(1-p,3);
+      e.target.innerHTML=Math.round(ease*tgt).toLocaleString()+'<span>'+suf+'</span>';
+      if(p<1)requestAnimationFrame(u)})(s)}
+})},{threshold:.4});
+document.querySelectorAll('[data-t]').forEach(function(el){cobs.observe(el)});
+document.addEventListener('DOMContentLoaded',applyLang);
+
+
+function switchTab(btn,panelId){
+  var container=btn.closest('.prod-info');
+  container.querySelectorAll('.ptab').forEach(function(t){t.classList.remove('active')});
+  container.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+var catMap={ligrip:'lidar','limobile':'lidar','ligrip-lite':'lidar',liair:'aerial',plura:'display',liair800:'aerial'};
+function filterProds(cat,btn){
+  document.querySelectorAll('.pfilter').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  Object.keys(catMap).forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.style.display=(cat==='all'||catMap[id]===cat)?'block':'none';
+  });
+}
+if(location.hash){setTimeout(function(){
+  var el=document.querySelector(location.hash);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},300)}
+
+</script>
+</body>
+</html>

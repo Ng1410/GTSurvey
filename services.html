@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services &mdash; GT Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#2E7D32;--g2:#3CA058;--g3:#e8f5ed;--g4:#c8e6c9;--g5:#1B5E20;
+  --dark:#0d1410;--dark2:#141f17;--mid:#3a4a3e;--muted:#6b7c6d;
+  --light:#f4f7f4;--white:#fff;--border:rgba(46,125,50,0.13);
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.65;
+  background:var(--white);color:var(--dark);overflow-x:hidden;cursor:none;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;letter-spacing:-.02em}
+/* CURSOR */
+.cd{position:fixed;width:8px;height:8px;background:var(--g);border-radius:50%;
+  pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+.cr{position:fixed;width:36px;height:36px;border:1.5px solid var(--g);border-radius:50%;
+  pointer-events:none;z-index:9998;transform:translate(-50%,-50%);
+  transition:width .18s var(--ease),height .18s var(--ease),opacity .18s;opacity:.55}
+.cr.big{width:58px;height:58px;background:rgba(46,125,50,.07);opacity:.9}
+/* PROGRESS */
+#pb{position:fixed;top:0;left:0;height:2.5px;background:linear-gradient(90deg,var(--g),var(--g2));
+  z-index:3000;width:0;transition:width .07s linear}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 3.5rem;height:68px;
+  display:flex;align-items:center;justify-content:space-between;transition:all .4s var(--ease)}
+nav.s{background:rgba(255,255,255,.96);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border)}
+.nlogo{display:flex;align-items:center;cursor:none;text-decoration:none}
+.nlinks{display:flex;gap:1.8rem;list-style:none}
+.nlinks a{text-decoration:none;font-size:13px;font-weight:500;color:var(--mid);
+  letter-spacing:.02em;position:relative;transition:color .2s;cursor:none;white-space:nowrap}
+.nlinks a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;
+  background:var(--g);transition:width .3s var(--ease)}
+.nlinks a:hover,.nlinks a.active{color:var(--g)}
+.nlinks a:hover::after,.nlinks a.active::after{width:100%}
+.ncta{background:var(--g);color:#fff;border:none;padding:10px 20px;border-radius:6px;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .2s;white-space:nowrap}
+.ncta:hover{background:var(--g2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(46,125,50,.3)}
+.nlang{font-size:13px;color:var(--mid);cursor:pointer;display:flex;align-items:center;
+  gap:4px;position:relative;font-weight:500;user-select:none}
+.nlang-dd{position:absolute;top:130%;right:0;background:white;border:1px solid var(--border);
+  border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.1);display:none;min-width:140px;
+  overflow:hidden;z-index:100}
+.nlang-dd.open{display:block}
+.nlang-dd button{display:block;width:100%;padding:10px 16px;background:none;border:none;
+  font-size:13px;cursor:pointer;text-align:left;transition:background .15s;
+  font-family:'DM Sans',sans-serif;color:var(--dark)}
+.nlang-dd button:hover{background:var(--g3)}
+/* MOBILE MENU */
+.hmb{display:none;flex-direction:column;gap:5px;background:none;border:none;
+  cursor:pointer;padding:4px;z-index:1001}
+.hmb span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s var(--ease)}
+nav.s .hmb span{background:var(--dark)}
+.hmb.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hmb.open span:nth-child(2){opacity:0;transform:translateX(-8px)}
+.hmb.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#mobileMenu{display:none;position:fixed;inset:0;background:rgba(10,20,12,.97);z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;gap:1.75rem}
+#mobileMenu a{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#fff;
+  text-decoration:none;transition:color .2s}
+#mobileMenu a:hover{color:var(--g2)}
+#mobileMenu .mcta{background:var(--g);color:#fff;border:none;padding:14px 40px;
+  border-radius:8px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:.5rem}
+/* REVEAL ANIMATIONS */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rv.in{opacity:1;transform:translateY(0)}
+.rvl{opacity:0;transform:translateX(-32px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rvl.in{opacity:1;transform:translateX(0)}
+.rvr{opacity:0;transform:translateX(32px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rvr.in{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+/* BACK TO TOP */
+.btop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--g);
+  border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;opacity:0;transform:translateY(10px);
+  transition:all .3s var(--ease);z-index:500}
+.btop.on{opacity:1;transform:translateY(0)}
+.btop:hover{background:var(--g2);transform:translateY(-3px)}
+.btop svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round}
+/* SHARED ELEMENTS */
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--g);margin-bottom:.875rem;display:block}
+.eyebrow-lt{color:rgba(255,255,255,.4)}
+.sh2{font-size:clamp(1.9rem,3vw,2.75rem);font-weight:800;line-height:1.1;color:var(--dark)}
+.sh2-lt{color:#fff}
+/* MARQUEE */
+.mq{padding:13px 0;background:var(--g);overflow:hidden}
+.mq-track{display:flex;gap:3rem;white-space:nowrap;animation:mqanim 30s linear infinite}
+.mq-item{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
+  color:rgba(255,255,255,.65);letter-spacing:.1em;text-transform:uppercase;
+  flex-shrink:0;display:flex;align-items:center;gap:.875rem}
+.mq-item::after{content:'\25C6';color:rgba(255,255,255,.2);font-size:7px}
+@keyframes mqanim{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* PAGE HERO */
+.page-hero{height:44vh;min-height:300px;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;padding:0 4rem 3rem}
+.ph-bg{position:absolute;inset:0}
+.ph-bg img{width:100%;height:100%;object-fit:cover}
+.ph-bg::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 100%)}
+.ph-content{position:relative;z-index:1;max-width:1200px;width:100%;margin:0 auto}
+.ph-content .eyebrow{color:rgba(255,255,255,.55)}
+.ph-content h1{font-size:clamp(2.2rem,4vw,3.5rem);font-weight:800;color:#fff;
+  line-height:1.1;margin-top:.5rem}
+.ph-content p{color:rgba(255,255,255,.6);font-size:16px;font-weight:300;
+  margin-top:.625rem;max-width:540px;line-height:1.6}
+/* PARTNER BANNERS */
+.bwrap{overflow:hidden;margin-bottom:.875rem}
+.btrack{display:flex;gap:.875rem;animation:bscr 38s linear infinite}
+.btrack.rev{animation:bscr-r 38s linear infinite}
+.btrack img{height:90px;width:auto;border-radius:8px;object-fit:cover;flex-shrink:0;
+  border:1px solid rgba(255,255,255,.06)}
+@keyframes bscr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes bscr-r{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+/* FOOTER */
+footer{background:var(--dark);padding:4rem 4rem 2rem}
+.foot-inner{max-width:1200px;margin:0 auto}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+  padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.fb{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:.5rem}
+.fb span{color:var(--g2)}
+.ftag{font-size:13px;color:rgba(255,255,255,.3);line-height:1.6;font-weight:300;max-width:240px}
+.fsoc{display:flex;gap:8px;margin-top:1.25rem}
+.fsocb{width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;
+  justify-content:center;cursor:pointer;transition:all .2s}
+.fsocb:hover{background:var(--g)}
+.fsocb svg{width:13px;height:13px;fill:rgba(255,255,255,.4)}
+.fsocb:hover svg{fill:#fff}
+.fcol h5{font-size:11px;font-weight:700;color:rgba(255,255,255,.3);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:.875rem}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.fcol a{font-size:13px;color:rgba(255,255,255,.28);text-decoration:none;
+  font-weight:300;transition:color .2s;cursor:pointer}
+.fcol a:hover{color:var(--g2)}
+.fbot{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem}
+.fcopy{font-size:12px;color:rgba(255,255,255,.16)}
+.fcopy span{color:var(--g2)}
+@media(max-width:900px){
+  nav{padding:0 1.25rem}
+  .nlinks{display:none}
+  .hmb{display:flex}
+  #langWrap,.ncta{display:none}
+  .foot-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .page-hero{padding:0 1.5rem 2rem}
+}
+
+.svc-sticky-nav{position:sticky;top:68px;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:.75rem 0}
+.svc-sticky-inner{max-width:1200px;margin:0 auto;padding:0 4rem;display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none}
+.svc-sticky-inner::-webkit-scrollbar{display:none}
+.snav-btn{flex-shrink:0;padding:7px 16px;border-radius:20px;border:1.5px solid var(--border);background:none;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.snav-btn.active,.snav-btn:hover{background:var(--g);color:#fff;border-color:var(--g)}
+.svcs-outer{padding:5rem 4rem;background:var(--white)}
+.svcs-container{max-width:1200px;margin:0 auto}
+.svc-block{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start;padding:4rem 0;border-bottom:1px solid var(--border);scroll-margin-top:130px}
+.svc-block:last-child{border-bottom:none}
+.svc-block.flip{direction:rtl}.svc-block.flip>*{direction:ltr}
+.svc-num{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.625rem}
+.svc-ic{width:52px;height:52px;background:var(--g);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
+.svc-ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc-block h2{font-size:clamp(1.5rem,2.2vw,2rem);font-weight:800;color:var(--dark);line-height:1.15;letter-spacing:-.02em;margin-bottom:.4rem}
+.svc-tag{font-size:13px;color:var(--g);font-weight:600;margin-bottom:1rem}
+.svc-desc{font-size:15px;color:var(--muted);line-height:1.75;font-weight:300;margin-bottom:1.25rem}
+.svc-buls{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.25rem}
+.svc-bul{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--mid)}
+.svc-bul::before{content:'';width:6px;height:6px;background:var(--g2);border-radius:50%;flex-shrink:0;margin-top:7px}
+.soft-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
+.stag{background:var(--g3);color:var(--g);border:1px solid var(--g4);font-size:11.5px;font-weight:600;padding:4px 11px;border-radius:20px}
+.svc-cta{display:inline-flex;align-items:center;gap:7px;background:var(--g);color:#fff;border:none;padding:11px 22px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.svc-cta:hover{background:var(--g2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(46,125,50,.3)}
+.svc-img{border-radius:14px;overflow:hidden;height:270px;margin-bottom:.875rem;border:1px solid var(--border)}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.svc-img:hover img{transform:scale(1.04)}
+.svc-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.625rem}
+.svc-m{background:var(--g3);border-radius:9px;padding:.875rem;border:1px solid var(--g4);text-align:center}
+.svc-mv{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;color:var(--g);line-height:1}
+.svc-ml{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+@media(max-width:900px){
+  .svc-block,.svc-block.flip{grid-template-columns:1fr;direction:ltr;gap:2rem}
+  .svcs-outer{padding:4rem 1.5rem}
+  .svc-sticky-inner{padding:0 1.25rem}
+}
+</style>
+</head>
+<body>
+<div id="pb"></div><div class="cd" id="cd"></div><div class="cr" id="cr"></div>
+<div id="mobileMenu"><a href="index.html" onclick="closeMobile()">Home</a><a href="index.html#about" onclick="closeMobile()">About Us</a><a href="services.html" onclick="closeMobile()">Services</a><a href="news.html" onclick="closeMobile()">News</a><a href="partners.html" onclick="closeMobile()">Partners</a><a href="products.html" onclick="closeMobile()">Products</a><a href="index.html#contact" onclick="closeMobile()">Contact Us</a><button class="mcta" onclick="closeMobile();location.href='index.html#contact'">Request a Quote</button></div><nav id="nav"><a class="nlogo" href="index.html"><svg width="90" height="52" viewBox="0 0 90 52" fill="none"><g transform="translate(14,0)"><svg width="57" height="34" viewBox="0 0 57 34" fill="none"><path d="M50 0.00146484C54 0.00330478 57 5.00146 57 8H46V34.0001H38V31.5001H41V30.0001H38V28.5001H43V27.0001H38V25.0001H41V23.5001H38V22.0001H43V20.5001H38V19.0001H41V17.5001H38V15.5001H43V14.0001H38V12.0001H41V10.5001H38V8.00006C31 8.16672 17.7 8.00006 14.5 8.00006C10.5 8.00006 8.00002 12.3334 7.50002 14.5001V19.0001C9.50002 24.6001 14 26.3334 16 26.5001H18.5C20.9 26.5001 22.8333 24.8334 23.5 24.0001V22.0001C22 22.0001 19.8 21.9995 19 22.0001C17 22.0015 17 20.6667 17 20.0001V20.0001L17 16.0015C17 14.5029 18 14.0001 19 14.0001H31.5V27.0001C28.3 31.4001 23.8333 33.1667 22 33.5001H13C4.20002 31.1001 0.666672 23.8334 0 20.5001V12.5001C1.2 4.90006 7.50002 1.00146 12.5 0C23.1667 0.166667 44.7847 -0.000934144 50 0.00146484Z" fill="#3CA058"/></svg></g><text x="0" y="50" font-family="Georgia,serif" font-size="13" fill="#3CA058" letter-spacing="4" font-style="italic">survey</text></svg></a><ul class="nlinks"><li><a href="index.html" data-i="nav_home">Home</a></li><li><a href="index.html#about" data-i="nav_about">About Us</a></li><li><a href="services.html" class="active" data-i="nav_services">Services</a></li><li><a href="index.html#projects" data-i="nav_projects">Projects</a></li><li><a href="news.html" data-i="nav_news">News</a></li><li><a href="partners.html" data-i="nav_partners">Partners</a></li><li><a href="products.html" data-i="nav_products">Products</a></li><li><a href="index.html#contact" data-i="nav_contact">Contact Us</a></li></ul><div style="display:flex;align-items:center;gap:1rem"><div class="nlang" id="langWrap"><span id="langLabel">En</span><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div class="nlang-dd" id="langDd"><button onclick="setLang('En')">&#127468;&#127463; English</button><button onclick="setLang('Geo')">&#127468;&#127466; &#4325;&#4304;&#4320;&#4311;&#4323;&#4314;&#4312;</button><button onclick="setLang('Ru')">&#127479;&#127482; &#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</button></div></div><button class="hmb" id="hmb" onclick="toggleMobile()"><span></span><span></span><span></span></button><button class="ncta" onclick="location.href='index.html#contact'" data-i="nav_cta">Request a quote</button></div></nav>
+<div class="page-hero"><div class="ph-bg"><img src="images/img0117.png" alt="Services"></div><div class="ph-content"><div class="eyebrow" data-i="svc_eyebrow">Our Services</div><h1>Our Full Spectrum<br>of Services</h1><p>&ldquo;From Data to Decision &mdash; GT Survey creates a solid foundation for your project.&rdquo;</p></div></div><div class="svc-sticky-nav"><div class="svc-sticky-inner"><button class="snav-btn active" onclick="scrollSvc('data',this)">Data Collection</button><button class="snav-btn" onclick="scrollSvc('geodesy',this)">Traditional Geodesy</button><button class="snav-btn" onclick="scrollSvc('arch',this)">Architecture</button><button class="snav-btn" onclick="scrollSvc('gis',this)">GIS</button><button class="snav-btn" onclick="scrollSvc('software',this)">Software</button><button class="snav-btn" onclick="scrollSvc('analytics',this)">Digital Twins</button><button class="snav-btn" onclick="scrollSvc('sales',this)">Partnership</button><button class="snav-btn" onclick="scrollSvc('edu',this)">Education</button><button class="snav-btn" onclick="scrollSvc('qc',this)">Quality Control</button></div></div><section class="svcs-outer"><div class="svcs-container"><div class="svc-block rv" id="data"><div><div class="svc-num">01 / 09</div><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div><h2>Data Collection & Processing</h2><div class="svc-tag">Aerophotogrammetry · LiDAR · 3D Modeling</div><p class="svc-desc">Comprehensive data acquisition using aerial, mobile, and terrestrial LiDAR systems combined with advanced photogrammetric pipelines. From raw capture to final deliverables — with certified accuracy.</p><div class="svc-buls"><div class="svc-bul">Aerophotogrammetry & stereometry</div><div class="svc-bul">LiDAR scanning — aerial, mobile, static, underwater</div><div class="svc-bul">High-precision 3D terrain & object modeling</div><div class="svc-bul">Point cloud classification & feature extraction</div><div class="svc-bul">Orthoimage & DSM generation at any GSD</div></div><div class="soft-tags"><span class="stag">LiDAR360</span><span class="stag">Pix4D</span><span class="stag">Metashape</span><span class="stag">CloudCompare</span><span class="stag">DroneDeploy</span></div><button class="svc-cta" onclick="location.href='index.html#contact'">Request This Service &rarr;</button></div><div><div class="svc-img"><img src="images/img0118.png" alt="Data Collection & Processing"></div><div class="svc-metrics"><div class="svc-m"><div class="svc-mv">1000+</div><div class="svc-ml">Flight Hrs</div></div><div class="svc-m"><div class="svc-mv">20K+</div><div class="svc-ml">Ha Scanned</div></div><div class="svc-m"><div class="svc-mv">2mm</div><div class="svc-ml">Accuracy</div></div></div></div></div><div class="svc-block rv flip" id="geodesy"><div><div class="svc-num">02 / 09</div><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg></div><h2>Traditional Geodesy & Geology</h2><div class="svc-tag">Cadastral · Topographic · Engineering</div><p class="svc-desc">Full-range cadastral and topographic surveying using conventional and modern instruments. ISO-compliant reporting and 15+ years of experience across Georgian terrain.</p><div class="svc-buls"><div class="svc-bul">Cadastral surveying & land boundary determination</div><div class="svc-bul">Topographic plan preparation</div><div class="svc-bul">Engineering & construction geodetic control</div><div class="svc-bul">Land plot geological research & expertise</div><div class="svc-bul">Topo-engineering surveys for infrastructure</div></div><div class="soft-tags"><span class="stag">AutoCAD Civil3D</span><span class="stag">QGIS</span><span class="stag">Leica Infinity</span><span class="stag">Trimble Business Center</span></div><button class="svc-cta" onclick="location.href='index.html#contact'">Request This Service &rarr;</button></div><div><div class="svc-img"><img src="images/img0119.png" alt="Traditional Geodesy & Geology"></div><div class="svc-metrics"><div class="svc-m"><div class="svc-mv">30K+</div><div class="svc-ml">Cadastral</div></div><div class="svc-m"><div class="svc-mv">15yr</div><div class="svc-ml">Experience</div></div><div class="svc-m"><div class="svc-mv">500+</div><div class="svc-ml">Projects</div></div></div></div></div><div class="svc-block rv" id="arch"><div><div class="svc-num">03 / 09</div><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><h2>Architecture & Urban Planning</h2><div class="svc-tag">BIM · Urban Design · Heritage Documentation</div><p class="svc-desc">Architectural design and urban planning integrating geodetic data with BIM workflows. From residential buildings to complex infrastructure and cultural heritage preservation.</p><div class="svc-buls"><div class="svc-bul">Architectural design — residential, public & industrial</div><div class="svc-bul">Urban planning, zoning & infrastructure modeling</div><div class="svc-bul">Construction documentation & BIM integration</div><div class="svc-bul">Digital twin creation & 3D visualization</div><div class="svc-bul">High-voltage power line design & structural calculations</div></div><div class="soft-tags"><span class="stag">Revit</span><span class="stag">ArchiCAD</span><span class="stag">SketchUp</span><span class="stag">AutoCAD</span><span class="stag">BIM 360</span></div><button class="svc-cta" onclick="location.href='index.html#contact'">Request This Service &rarr;</button></div><div><div class="svc-img"><img src="images/img0120.png" alt="Architecture & Urban Planning"></div><div class="svc-metrics"><div class="svc-m"><div class="svc-mv">BIM</div><div class="svc-ml">Integration</div></div><div class="svc-m"><div class="svc-mv">3D</div><div class="svc-ml">Twins</div></div><div class="svc-m"><div class="svc-mv">HV</div><div class="svc-ml">Power Lines</div></div></div></div></div><div class="svc-block rv flip" id="gis"><div><div class="svc-num">04 / 09</div><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg></div><h2>GIS — Geographic Information Systems</h2><div class="svc-tag">Spatial Analysis · Web GIS · Remote Sensing</div><p class="svc-desc">Full-spectrum GIS services — from spatial data collection and database design to interactive web portals and satellite image analysis. Raw survey data transformed into actionable intelligence.</p><div class="svc-buls"><div class="svc-bul">Spatial data collection & management</div><div class="svc-bul">GIS database design & optimization</div><div class="svc-bul">Web GIS portal development</div><div class="svc-bul">Remote sensing & satellite image analysis</div><div class="svc-bul">Spatial analysis, modeling & map production</div></div><div class="soft-tags"><span class="stag">ArcGIS</span><span class="stag">QGIS</span><span class="stag">PostGIS</span><span class="stag">Leaflet</span><span class="stag">MapServer</span></div><button class="svc-cta" onclick="location.href='index.html#contact'">Request This Service &rarr;</button></div><div><div class="svc-img"><img src="images/img0121.png" alt="GIS — Geographic Information Systems"></div><div class="svc-metrics"><div class="svc-m"><div class="svc-mv">Web</div><div class="svc-ml">GIS Portals</div></div><div class="svc-m"><div class="svc-mv">RS</div><div class="svc-ml">Remote Sensing</div></div><div class="svc-m"><div class="svc-mv">DB</div><div class="svc-ml">Spatial DB</div></div></div></div></div><div class="svc-block rv" id="software"><div><div class="svc-num">05 / 09</div><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h2>Software & Automation</h2><div class="svc-tag">Custom Tools · Processing Pipelines · APIs</div><p class="svc-desc">Custom software and automation for geodetic workflows. From point cloud processing scripts to fully automated QC pipelines — tools built by geodesists for geodesists.</p><div class="svc-buls"><div class="svc-bul">Custom data processing scripts & plugins</div><div class="svc-bul">Automated quality control workflows</div><div class="svc-bul">API integrations with GIS & CAD platforms</div><div class="svc-bul">Batch processing & automated reporting</div><div class="svc-bul">Point cloud processing automation</div></div><div class="soft-tags"><span class="stag">Python</span><span class="stag">Node.js</span><span class="stag">PDAL</span><span class="stag">GDAL</span><span class="stag">REST APIs</span></div><button class="svc-cta" onclick="location.href='index.html#contact'">Request This Service &rarr;</button></div><div><div class="svc-img"><img src="images/img0122.png" alt="Software & Automation"></div><div class="svc-metrics"><div class="svc-m"><div class="svc-mv">80%</div><div class="svc-ml">Time Saved</div></div><div class="svc-m"><div class="svc-mv">Auto</div><div class="svc-ml">QC Pipelines</div></div><div class="svc-m"><div class="svc-mv">API</div><div class="svc-ml">Integration</div></div></div></div></div><div class="svc-block rv flip" id="analytics"><div><div class="svc-num">06 / 09</div><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><h2>Data Analytics & Digital Twins</h2><div class="svc-tag">3D City Models · Simulation · IoT</div><p class="svc-desc">Living digital replicas of physical assets — from individual buildings to entire city districts. Enabling simulation, monitoring, and data-driven decision making at any scale.</p><div class="svc-buls"><div class="svc-bul">Digital twin creation from LiDAR + photogrammetry</div><div class="svc-bul">Volumetric calculations & change detection</div><div class="svc-bul">3D city model development (CityGML, IFC)</div><div class="svc-bul">Interactive web-based 3D viewers</div><div class="svc-bul">Predictive modeling & simulation</div></div><div class="soft-tags"><span class="stag">Cesium</span><span class="stag">Unity</span><span class="stag">Unreal Engine</span><span class="stag">3D Tiles</span><span class="stag">Potree</span></div><button class="svc-cta" onclick="location.href='index.html#contact'">Request This Service &rarr;</button></div><div><div class="svc-img"><img src="images/img0123.png" alt="Data Analytics & Digital Twins"></div><div class="svc-metrics"><div class="svc-m"><div class="svc-mv">3D</div><div class="svc-ml">City Models</div></div><div class="svc-m"><div class="svc-mv">Web</div><div class="svc-ml">3D Viewers</div></div><div class="svc-m"><div class="svc-mv">IoT</div><div class="svc-ml">Integration</div></div></div></div></div><div class="svc-block rv" id="sales"><div><div class="svc-num">07 / 09</div><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h2>Sales & Technology Partnership</h2><div class="svc-tag">GVI · PluraView · Menci Software</div><p class="svc-desc">Official representatives of GreenValley International, 3D PluraView, and Menci Software in Georgia. Complete technology partnership — from selection through deployment and ongoing support.</p><div class="svc-buls"><div class="svc-bul">Official GVI representative for Georgia & Caucasus</div><div class="svc-bul">PluraView stereo display distribution & support</div><div class="svc-bul">Menci Software licensing & training</div><div class="svc-bul">Equipment demos & pilot projects</div><div class="svc-bul">After-sales technical support & calibration</div></div><div class="soft-tags"><span class="stag">GVI</span><span class="stag">PluraView</span><span class="stag">Menci Software</span></div><button class="svc-cta" onclick="location.href='products.html'">View Products &rarr;</button></div><div><div class="svc-img"><img src="images/img0124.png" alt="Sales & Technology Partnership"></div><div class="svc-metrics"><div class="svc-m"><div class="svc-mv">3</div><div class="svc-ml">Int'l Partners</div></div><div class="svc-m"><div class="svc-mv">GVI</div><div class="svc-ml">Official Rep</div></div><div class="svc-m"><div class="svc-mv">&#127468;&#127466;</div><div class="svc-ml">Georgia</div></div></div></div></div><div class="svc-block rv flip" id="edu"><div><div class="svc-num">08 / 09</div><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h2>Education & Consulting</h2><div class="svc-tag">GT Edu · GT Tech · Certification</div><p class="svc-desc">Professional training programs designed by practitioners — hands-on LiDAR operation, advanced software workflows, and project management consulting for geodetic organizations.</p><div class="svc-buls"><div class="svc-bul">LiDAR operation & data collection courses</div><div class="svc-bul">Photogrammetry & drone survey training</div><div class="svc-bul">LiDAR360 & Metashape software workshops</div><div class="svc-bul">GIS & spatial analysis courses</div><div class="svc-bul">Technical consulting & project management</div></div><div class="soft-tags"><span class="stag">GT Edu</span><span class="stag">GT Tech</span><span class="stag">Certification</span></div><button class="svc-cta" onclick="location.href='index.html#contact'">Enquire About Training &rarr;</button></div><div><div class="svc-img"><img src="images/img0125.png" alt="Education & Consulting"></div><div class="svc-metrics"><div class="svc-m"><div class="svc-mv">GT</div><div class="svc-ml">Edu</div></div><div class="svc-m"><div class="svc-mv">GT</div><div class="svc-ml">Tech</div></div><div class="svc-m"><div class="svc-mv">&#10003;</div><div class="svc-ml">Certified</div></div></div></div></div><div class="svc-block rv" id="qc"><div><div class="svc-num">09 / 09</div><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h2>Quality Control & Reporting</h2><div class="svc-tag">ISO 19157 · ASPRS · Third-Party Verification</div><p class="svc-desc">Rigorous QA/QC applied to every deliverable. International geodetic standards, comprehensive accuracy reports, statistical analysis, and independent verification.</p><div class="svc-buls"><div class="svc-bul">Accuracy assessment & error analysis</div><div class="svc-bul">ISO 19157 compliant quality reporting</div><div class="svc-bul">ASPRS accuracy standards compliance</div><div class="svc-bul">Third-party verification & independent checks</div><div class="svc-bul">Client-ready technical reports & metadata</div></div><div class="soft-tags"><span class="stag">ISO 19157</span><span class="stag">ASPRS</span><span class="stag">GNSS Verify</span></div><button class="svc-cta" onclick="location.href='index.html#contact'">Request This Service &rarr;</button></div><div><div class="svc-img"><img src="images/img0126.png" alt="Quality Control & Reporting"></div><div class="svc-metrics"><div class="svc-m"><div class="svc-mv">ISO</div><div class="svc-ml">19157</div></div><div class="svc-m"><div class="svc-mv">&#177;2mm</div><div class="svc-ml">Accuracy</div></div><div class="svc-m"><div class="svc-mv">100%</div><div class="svc-ml">Verified</div></div></div></div></div></div></section>
+<footer><div class="foot-inner"><div class="foot-top"><div><div class="fb">GT <span>Survey</span></div><p class="ftag" data-i="foot_tag">Precision at the Target.</p><div class="fsoc"><div class="fsocb"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></div><div class="fsocb"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></div><div class="fsocb"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div><div class="fsocb"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg></div><div class="fsocb"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96C1 8.12 1 12 1 12s0 3.88.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.88 23 12 23 12s0-3.88-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></div></div></div><div class="fcol"><h5>Company</h5><ul><li><a href="index.html#about">About Us</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="news.html">News</a></li><li><a href="index.html#contact">Contact</a></li></ul></div><div class="fcol"><h5>Services</h5><ul><li><a href="services.html#data">LiDAR Scanning</a></li><li><a href="services.html#geodesy">Traditional Geodesy</a></li><li><a href="services.html#gis">GIS Solutions</a></li><li><a href="services.html#analytics">Digital Twins</a></li></ul></div><div class="fcol"><h5>Products</h5><ul><li><a href="products.html#ligrip">LiGrip O2</a></li><li><a href="products.html#limobile">LiMobile M2</a></li><li><a href="products.html#liair">LiAir H600</a></li><li><a href="products.html#plura">PluraView 3D</a></li></ul></div></div><div class="fbot"><span class="fcopy">&copy; 2025 <span>GT Survey</span>. All rights reserved. &nbsp;&middot;&nbsp; gtsurvey.ge</span><span class="fcopy">office@gtsurvey.ge &nbsp;&middot;&nbsp; (+995) 598 30 20 15</span></div></div></footer>
+<button class="btop" id="btop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button>
+<script>
+
+// CURSOR
+var cd=document.getElementById('cd'),cr=document.getElementById('cr');
+var mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.card,.prod-detail,.prtcard,.ncard,.wcard').forEach(function(el){
+  el.addEventListener('mouseenter',function(){cr.classList.add('big')});
+  el.addEventListener('mouseleave',function(){cr.classList.remove('big')});
+});
+// NAV + PROGRESS + BTOP
+window.addEventListener('scroll',function(){
+  var p=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  document.getElementById('pb').style.width=p+'%';
+  document.getElementById('nav').classList.toggle('s',window.scrollY>60);
+  var b=document.getElementById('btop');if(b)b.classList.toggle('on',window.scrollY>400);
+});
+// MOBILE MENU
+function toggleMobile(){
+  var m=document.getElementById('mobileMenu'),b=document.getElementById('hmb');
+  var open=m.style.display==='flex';
+  m.style.display=open?'none':'flex';
+  b.classList.toggle('open',!open);
+  document.body.style.overflow=open?'':'hidden';
+}
+function closeMobile(){
+  document.getElementById('mobileMenu').style.display='none';
+  document.getElementById('hmb').classList.remove('open');
+  document.body.style.overflow='';
+}
+// I18N
+var I18N={
+  En:{nav_home:"Home",nav_about:"About Us",nav_services:"Services",nav_projects:"Projects",nav_news:"News",nav_partners:"Partners",nav_products:"Products",nav_contact:"Contact Us",nav_cta:"Request a quote",stat_hours:"Flight Hours",stat_scan:"Hectares Scanned",stat_ortho:"Hectares Ortho",stat_arch:"Archaeological Ha",stat_proj:"Projects",stat_cad:"Cadastral Surveys",svc_eyebrow:"Our Services",svc_h2:"Our Full Spectrum of Services",proj_eyebrow:"Our Projects",proj_h2:"Latest Projects",news_eyebrow:"News & Updates",news_h2:"Industry News & Updates",partners_eyebrow:"Our Partners",partners_h2:"Trusted Industry Partners",prod_eyebrow:"Products",prod_h2:"Professional Equipment",contact_eyebrow:"Contact Us",contact_h2:"Let's Discuss Your Project",contact_lead:"Ready to start your next geodetic project? Contact us to discuss your requirements.",foot_tag:"Precision at the Target. Professional geodetic surveying across Georgia."},
+  Geo:{nav_home:"მთავარი",nav_about:"\u10e9\u10d5\u10d4\u10dc\u10e1 \u10e8\u10d4\u10e1\u10d0\u10ee\u10d4\u10d1",nav_services:"\u10e1\u10d4\u10e0\u10d5\u10d8\u10e1\u10d4\u10d1\u10d8",nav_projects:"\u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d4\u10d1\u10d8",nav_news:"\u10e1\u10d8\u10d0\u10ee\u10da\u10d4\u10d4\u10d1\u10d8",nav_partners:"\u10de\u10d0\u10e0\u10e2\u10dc\u10d8\u10dd\u10e0\u10d4\u10d1\u10d8",nav_products:"\u10de\u10e0\u10dd\u10d3\u10e3\u10e5\u10e2\u10d4\u10d1\u10d8",nav_contact:"\u10d9\u10dd\u10dc\u10e2\u10d0\u10e5\u10e2\u10d8",nav_cta:"\u10db\u10dd\u10d8\u10d7\u10ee\u10dd\u10d5\u10d4\u10d7 \u10e4\u10d0\u10e1\u10d8",stat_hours:"\u10dc\u10d0\u10e4\u10e0\u10d4\u10dc\u10d8 \u10e1\u10d0\u10d0\u10d7\u10d8",stat_scan:"\u10f0\u10d4\u10e5\u10e2\u10d0\u10e0\u10d8 \u10e1\u10d9\u10d0\u10dc\u10d8\u10e0\u10d4\u10d1\u10e3\u10da\u10d8",stat_ortho:"\u10f0\u10d4\u10e5\u10e2\u10d0\u10e0\u10d8 \u10dd\u10e0\u10d7\u10dd",stat_arch:"\u10d0\u10e0\u10e5\u10d4\u10dd\u10da\u10dd\u10d2\u10d8\u10e3\u10e0\u10d8",stat_proj:"\u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d4\u10d1\u10d8",stat_cad:"\u10d9\u10d0\u10d3\u10d0\u10e1\u10e2\u10e0\u10d8",svc_eyebrow:"\u10e9\u10d5\u10d4\u10dc\u10d8 \u10e1\u10d4\u10e0\u10d5\u10d8\u10e1\u10d4\u10d1\u10d8",svc_h2:"\u10e1\u10d4\u10e0\u10d5\u10d8\u10e1\u10d4\u10d1\u10d8\u10e1 \u10e1\u10e0\u10e3\u10da\u10d8 \u10e1\u10de\u10d4\u10e5\u10e2\u10e0\u10d8",proj_eyebrow:"\u10e9\u10d5\u10d4\u10dc\u10d8 \u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d4\u10d1\u10d8",proj_h2:"\u10e3\u10d0\u10ee\u10da\u10d4\u10e1\u10d8 \u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d4\u10d1\u10d8",news_eyebrow:"\u10e1\u10d8\u10d0\u10ee\u10da\u10d4\u10d4\u10d1\u10d8",news_h2:"\u10d8\u10dc\u10d3\u10e3\u10e1\u10e2\u10e0\u10d8\u10d8\u10e1 \u10e1\u10d8\u10d0\u10ee\u10da\u10d4\u10d4\u10d1\u10d8",partners_eyebrow:"\u10e9\u10d5\u10d4\u10dc\u10d8 \u10de\u10d0\u10e0\u10e2\u10dc\u10d8\u10dd\u10e0\u10d4\u10d1\u10d8",partners_h2:"\u10e1\u10d0\u10dc\u10d3\u10dd \u10de\u10d0\u10e0\u10e2\u10dc\u10d8\u10dd\u10e0\u10d4\u10d1\u10d8",prod_eyebrow:"\u10de\u10e0\u10dd\u10d3\u10e3\u10e5\u10e2\u10d4\u10d1\u10d8",prod_h2:"\u10de\u10e0\u10dd\u10e4\u10d4\u10e1\u10d8\u10dd\u10dc\u10d0\u10da\u10e3\u10e0\u10d8 \u10d0\u10e6\u10ed\u10e3\u10e0\u10d5\u10d8\u10da\u10dd\u10d1\u10d0",contact_eyebrow:"\u10d9\u10dd\u10dc\u10e2\u10d0\u10e5\u10e2\u10d8",contact_h2:"\u10d2\u10d0\u10dc\u10d5\u10d8\u10ee\u10d8\u10da\u10dd\u10d7 \u10d7\u10e5\u10d5\u10d4\u10dc\u10d8 \u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d8",contact_lead:"\u10db\u10d6\u10d0\u10d3 \u10ee\u10d0\u10e0\u10d7 \u10d3\u10d0\u10d8\u10ec\u10e7\u10dd\u10d7 \u10d7\u10e5\u10d5\u10d4\u10dc\u10d8 \u10d2\u10d4\u10dd\u10d3\u10d4\u10d6\u10d8\u10e3\u10e0\u10d8 \u10de\u10e0\u10dd\u10d4\u10e5\u10e2\u10d8?",foot_tag:"\u10e1\u10d8\u10d6\u10e3\u10e1\u10e2\u10d4 \u10e1\u10d0\u10db\u10d8\u10d6\u10dc\u10d4\u10d6\u10d4."},
+  Ru:{nav_home:"Главная",nav_about:"\u041e \u043d\u0430\u0441",nav_services:"\u0423\u0441\u043b\u0443\u0433\u0438",nav_projects:"\u041f\u0440\u043e\u0435\u043a\u0442\u044b",nav_news:"\u041d\u043e\u0432\u043e\u0441\u0442\u0438",nav_partners:"\u041f\u0430\u0440\u0442\u043d\u0451\u0440\u044b",nav_products:"\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b",nav_contact:"\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u044b",nav_cta:"\u0417\u0430\u043f\u0440\u043e\u0441\u0438\u0442\u044c \u0446\u0435\u043d\u0443",stat_hours:"\u0427\u0430\u0441\u044b \u043f\u043e\u043b\u0451\u0442\u0430",stat_scan:"\u0413\u0435\u043a\u0442\u0430\u0440\u043e\u0432 \u043e\u0442\u0441\u043a\u0430\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043e",stat_ortho:"\u0413\u0435\u043a\u0442\u0430\u0440\u043e\u0432 \u043e\u0440\u0442\u043e",stat_arch:"\u0413\u0435\u043a\u0442\u0430\u0440\u043e\u0432 \u0430\u0440\u0445\u0435\u043e\u043b\u043e\u0433\u0438\u0438",stat_proj:"\u041f\u0440\u043e\u0435\u043a\u0442\u043e\u0432",stat_cad:"\u041a\u0430\u0434\u0430\u0441\u0442\u0440\u043e\u0432\u044b\u0445 \u0440\u0430\u0431\u043e\u0442",svc_eyebrow:"\u041d\u0430\u0448\u0438 \u0443\u0441\u043b\u0443\u0433\u0438",svc_h2:"\u041f\u043e\u043b\u043d\u044b\u0439 \u0441\u043f\u0435\u043a\u0442\u0440 \u0443\u0441\u043b\u0443\u0433",proj_eyebrow:"\u041d\u0430\u0448\u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u044b",proj_h2:"\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u044b",news_eyebrow:"\u041d\u043e\u0432\u043e\u0441\u0442\u0438",news_h2:"\u041d\u043e\u0432\u043e\u0441\u0442\u0438 \u0438\u043d\u0434\u0443\u0441\u0442\u0440\u0438\u0438",partners_eyebrow:"\u041d\u0430\u0448\u0438 \u043f\u0430\u0440\u0442\u043d\u0451\u0440\u044b",partners_h2:"\u041d\u0430\u0434\u0451\u0436\u043d\u044b\u0435 \u043f\u0430\u0440\u0442\u043d\u0451\u0440\u044b",prod_eyebrow:"\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b",prod_h2:"\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u043e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435",contact_eyebrow:"\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u044b",contact_h2:"\u041e\u0431\u0441\u0443\u0434\u0438\u043c \u0432\u0430\u0448 \u043f\u0440\u043e\u0435\u043a\u0442",contact_lead:"\u0413\u043e\u0442\u043e\u0432\u044b \u043d\u0430\u0447\u0430\u0442\u044c \u0433\u0435\u043e\u0434\u0435\u0437\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043f\u0440\u043e\u0435\u043a\u0442?",foot_tag:"\u0422\u043e\u0447\u043d\u043e\u0441\u0442\u044c \u0432 \u0446\u0435\u043b\u044c."}
+};
+var LANG=localStorage.getItem('gt_lang')||'En';
+function t(k){return(I18N[LANG]&&I18N[LANG][k])||I18N.En[k]||k}
+function applyLang(){
+  document.getElementById('langLabel').textContent=LANG;
+  document.querySelectorAll('[data-i]').forEach(function(el){var k=el.dataset.i;if(k)el.textContent=t(k)});
+}
+function setLang(l){LANG=l;localStorage.setItem('gt_lang',l);document.getElementById('langDd').classList.remove('open');applyLang()}
+document.getElementById('langWrap').addEventListener('click',function(e){e.stopPropagation();document.getElementById('langDd').classList.toggle('open')});
+document.addEventListener('click',function(){var dd=document.getElementById('langDd');if(dd)dd.classList.remove('open')});
+// REVEAL
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.07,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(function(el){obs.observe(el)});
+// COUNTERS
+var cobs=new IntersectionObserver(function(entries){entries.forEach(function(e){
+  if(e.isIntersecting&&!e.target.dataset.done){e.target.dataset.done='1';
+    var tgt=parseInt(e.target.dataset.t),sp=e.target.querySelector('span'),suf=sp?sp.textContent:'',s=performance.now();
+    (function u(n){var p=Math.min((n-s)/2200,1),ease=1-Math.pow(1-p,3);
+      e.target.innerHTML=Math.round(ease*tgt).toLocaleString()+'<span>'+suf+'</span>';
+      if(p<1)requestAnimationFrame(u)})(s)}
+})},{threshold:.4});
+document.querySelectorAll('[data-t]').forEach(function(el){cobs.observe(el)});
+document.addEventListener('DOMContentLoaded',applyLang);
+
+
+function scrollSvc(id,btn){
+  document.querySelectorAll('.snav-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+if(location.hash){setTimeout(function(){
+  var el=document.querySelector(location.hash);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},300)}
+var secIds=['data','geodesy','arch','gis','software','analytics','sales','edu','qc'];
+var snavBtns=document.querySelectorAll('.snav-btn');
+window.addEventListener('scroll',function(){
+  var cur='';
+  secIds.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<160)cur=id});
+  snavBtns.forEach(function(btn,i){btn.classList.toggle('active',secIds[i]===cur)});
+});
+
+</script>
+</body>
+</html>
